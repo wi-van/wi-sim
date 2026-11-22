@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/native/">
+    <Project Path="native/RoboSimNative/RoboSimNative.vcxproj" />
+    <Project Path="native/RobotKinematics/RobotKinematics.vcxproj" Id="b60f4f67-5be1-4b43-b451-5c99249563dc" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/RoboSim.App/RoboSim.App.csproj" />
+    <Project Path="src/RoboSim.Core/RoboSim.Core.csproj" />
+    <Project Path="src/RoboSim.Occt/RoboSim.Occt.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RoboSim.Tests/RoboSim.Tests.csproj" />
+  </Folder>
+</Solution>

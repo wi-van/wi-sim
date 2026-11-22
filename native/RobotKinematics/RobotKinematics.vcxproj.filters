@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件"><UniqueIdentifier>{D17038E9-825E-44EC-B9B9-9AA229A8931C}</UniqueIdentifier></Filter>
+    <Filter Include="头文件"><UniqueIdentifier>{2FBE00B9-8EF3-4BF8-8ECE-8798F8FCBF74}</UniqueIdentifier></Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="robot_kinematics.cpp"><Filter>源文件</Filter></ClCompile>
+    <ClInclude Include="robot_kinematics.h"><Filter>头文件</Filter></ClInclude>
+    <None Include="..\build_kinematics.ps1" />
+  </ItemGroup>
+</Project>

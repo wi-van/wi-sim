@@ -1,0 +1,38 @@
+# Visual Studio / IDE
+.vs/
+*.suo
+*.user
+*.VC.db
+*.opendb
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Native build output
+x64/
+native/out/
+native/obj-occt/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+
+# Locally built third-party dependencies
+deps/
+
+# Generated screenshots and diagnostics
+shots/
+*.log
+
+# Temporary CAD source checkouts; the model actually used by the app is kept
+data/cad/fanuc_official/
+data/cad/fanuc_m710ic_description/
+
+# Operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store

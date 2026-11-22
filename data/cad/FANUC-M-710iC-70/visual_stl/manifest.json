@@ -1,0 +1,162 @@
+[
+  {
+    "link": "base",
+    "file": "base_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 708
+  },
+  {
+    "link": "base",
+    "file": "base_1.stl",
+    "rgb": [
+      0.4,
+      0.4,
+      0.4
+    ],
+    "triangles": 2854
+  },
+  {
+    "link": "base",
+    "file": "base_2.stl",
+    "rgb": [
+      0.3333333,
+      0.9333334,
+      0.4
+    ],
+    "triangles": 48
+  },
+  {
+    "link": "j1",
+    "file": "j1_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 1680
+  },
+  {
+    "link": "j1",
+    "file": "j1_1.stl",
+    "rgb": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "triangles": 3338
+  },
+  {
+    "link": "j2",
+    "file": "j2_0.stl",
+    "rgb": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "triangles": 3594
+  },
+  {
+    "link": "j3",
+    "file": "j3_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 526
+  },
+  {
+    "link": "j3",
+    "file": "j3_1.stl",
+    "rgb": [
+      0.6980392,
+      0.6980392,
+      0.6980392
+    ],
+    "triangles": 124
+  },
+  {
+    "link": "j3",
+    "file": "j3_2.stl",
+    "rgb": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "triangles": 3720
+  },
+  {
+    "link": "j4",
+    "file": "j4_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 6194
+  },
+  {
+    "link": "j4",
+    "file": "j4_1.stl",
+    "rgb": [
+      0.8000001,
+      0.0,
+      0.0
+    ],
+    "triangles": 1042
+  },
+  {
+    "link": "j4",
+    "file": "j4_2.stl",
+    "rgb": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "triangles": 9570
+  },
+  {
+    "link": "j5",
+    "file": "j5_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 630
+  },
+  {
+    "link": "j5",
+    "file": "j5_1.stl",
+    "rgb": [
+      1.0,
+      1.0,
+      0.0
+    ],
+    "triangles": 1554
+  },
+  {
+    "link": "j6",
+    "file": "j6_0.stl",
+    "rgb": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "triangles": 1052
+  },
+  {
+    "link": "j6",
+    "file": "j6_1.stl",
+    "rgb": [
+      0.1882353,
+      0.7490196,
+      0.5803922
+    ],
+    "triangles": 320
+  }
+]
