@@ -77,6 +77,20 @@
             <Setter Property="Padding" Value="4,5"/>
             <Setter Property="FontSize" Value="12"/>
         </Style>
+        <Style x:Key="NumericInputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="7,4"/>
+            <Setter Property="TextAlignment" Value="Right"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="FontFamily" Value="Consolas"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#243447"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CFDAE3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="SelectionBrush" Value="#5BC3BB"/>
+        </Style>
     </Window.Resources>
     <DockPanel LastChildFill="True">
         <Border DockPanel.Dock="Top" Height="76" Background="#142333">
@@ -156,6 +170,46 @@
                                 BorderBrush="#D9EBE7" Foreground="#087F79" FontWeight="SemiBold"/>
                         <TextBlock Text="每台机器人保留自己的关节角。选择其他机器人后，滑块会切换到对应姿态。"
                                    Foreground="#8799AA" FontSize="11" TextWrapping="Wrap" Margin="1,15,1,0"/>
+                        <Border Height="1" Background="#DFE7EF" Margin="0,19,0,17"/>
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="TCP 位姿" FontSize="13" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="1" Text="XYZ：mm  旋转：°" Foreground="#8DA2B5" FontSize="10"/>
+                        </Grid>
+                        <Border Background="#F7F9FB" BorderBrush="#E2E8EE" BorderThickness="1" CornerRadius="8" Padding="10,10,10,7">
+                            <StackPanel>
+                                <UniformGrid Columns="3">
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="X" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpX" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="Y" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpY" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="Z" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpZ" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="Rx" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpRx" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="Ry" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpRy" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                    <StackPanel Margin="3">
+                                        <TextBlock Text="Rz" Foreground="#718397" FontSize="10" Margin="2,0,0,4"/>
+                                        <TextBox x:Name="TcpRz" Style="{StaticResource NumericInputStyle}"/>
+                                    </StackPanel>
+                                </UniformGrid>
+                                <Button Content="应用 TCP 目标" Click="OnApplyTcp" Margin="3,8,3,3"
+                                        Background="#F2F8F7" BorderBrush="#D9EBE7" Foreground="#087F79"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="TCP 输入会保存为逆运动学目标；接入算法 DLL 后即可用于求解关节角。"
+                                   Foreground="#8799AA" FontSize="10" TextWrapping="Wrap" Margin="1,10,1,0"/>
                     </StackPanel>
                 </StackPanel>
             </ScrollViewer>

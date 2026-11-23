@@ -32,6 +32,15 @@ public sealed class OcctViewHost : HwndHost
     private const uint WS_VISIBLE = 0x10000000;
     private const uint WS_CLIPSIBLINGS = 0x04000000;
     private const uint WS_CLIPCHILDREN = 0x02000000;
+    private const uint SS_NOTIFY = 0x00000100;
+
+    public OcctViewHost()
+    {
+        // HwndHost finishes installing its own window procedure during loading.
+        // Install the native OCCT mouse hook afterwards so wheel/drag messages
+        // reach the render window reliably.
+        Loaded += (_, _) => Scene?.EnableMouseNavigation();
+    }
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern IntPtr CreateWindowExW(uint exStyle, string className, string windowName,
@@ -66,7 +75,7 @@ public sealed class OcctViewHost : HwndHost
     {
         var (w, h) = PixelSize();
         w = Math.Max(w, 64); h = Math.Max(h, 64);
-        _hwnd = CreateWindowExW(0, "STATIC", "", WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
+        _hwnd = CreateWindowExW(0, "STATIC", "", WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | SS_NOTIFY,
                                 0, 0, w, h, hwndParent.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
         Scene = new OcctScene(_hwnd);
         return new HandleRef(this, _hwnd);

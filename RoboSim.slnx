@@ -3,7 +3,7 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/native/">
-    <Project Path="native/RoboSimNative/RoboSimNative.vcxproj" />
+    <Project Path="native/RoboSimNative/RoboSimNative.vcxproj" Id="c354a1bb-30c9-4868-a982-832f52ef97a1" />
     <Project Path="native/RobotKinematics/RobotKinematics.vcxproj" Id="b60f4f67-5be1-4b43-b451-5c99249563dc" />
   </Folder>
   <Folder Name="/src/">

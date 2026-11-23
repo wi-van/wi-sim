@@ -33,6 +33,7 @@ public sealed class RobotInstance
     public float[] UpperDeg { get; }
     public float[] InitialDeg { get; }
     public float[] Joints { get; }
+    public Matrix4x4 TcpTransform { get; private set; } = Matrix4x4.Identity;
 
     internal void RegisterShape(int link, int id)
     {
@@ -69,6 +70,7 @@ public sealed class RobotInstance
             foreach (int id in _shapeIds[link])
                 Native.rs_set_link_transform(_scene, id, pose);
         }
+        TcpTransform = frames[6];
         Native.rs_redraw(_scene);
     }
 }

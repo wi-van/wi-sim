@@ -15,6 +15,9 @@ internal static class Native
     internal static extern void rs_resize(ulong h, int w, int hh);
 
     [DllImport("RoboSimNative.dll")]
+    internal static extern void rs_enable_mouse_navigation(ulong h);
+
+    [DllImport("RoboSimNative.dll")]
     internal static extern void rs_view_iso(ulong h);
 
     [DllImport("RoboSimNative.dll")]
@@ -48,6 +51,11 @@ internal static class Native
     internal static extern int rs_add_obstacle(ulong h, int kind,
                                                [In] double[] pose16, [In] double[] size3,
                                                double r, double g, double b);
+
+    [DllImport("RoboSimNative.dll")]
+    internal static extern int rs_add_arrow(ulong h, [In] double[] direction3,
+                                            double length, double shaftRadius,
+                                            double r, double g, double b);
 
     [DllImport("RoboSimNative.dll", CharSet = CharSet.Ansi)]
     internal static extern int rs_add_stl(ulong h, string path, [In] double[] pose16,

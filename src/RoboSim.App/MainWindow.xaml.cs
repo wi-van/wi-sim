@@ -1,10 +1,14 @@
 using System.IO;
+using System.Globalization;
+using System.Numerics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using RoboSim.Core;
 using RoboSim.Rendering;
 
 namespace RoboSim.App;
@@ -12,7 +16,8 @@ namespace RoboSim.App;
 public partial class MainWindow : Window
 {
     private readonly Slider[] _sliders = new Slider[6];
-    private readonly TextBlock[] _sliderValues = new TextBlock[6];
+    private readonly TextBox[] _jointInputs = new TextBox[6];
+    private readonly Dictionary<RobotInstance, double[]> _tcpTargets = new();
     private RobotInstance? _selectedRobot;
     private TreeViewItem? _robotsNode;
     private bool _updatingUi;
@@ -70,7 +75,7 @@ public partial class MainWindow : Window
             var row = new Grid { Margin = new Thickness(12, 8, 12, 8) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(34) });
             row.ColumnDefinitions.Add(new ColumnDefinition());
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(58) });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(72) });
             var label = new TextBlock
             {
                 Text = $"J{i + 1}", FontWeight = FontWeights.SemiBold,
@@ -85,13 +90,20 @@ public partial class MainWindow : Window
                 TickFrequency = 15,
             };
             slider.ValueChanged += (_, _) => OnSliderChanged(index, slider);
-            var value = new TextBlock
+            var value = new TextBox
             {
-                Text = "0.0°", FontFamily = new FontFamily("Consolas"),
-                FontSize = 12, FontWeight = FontWeights.SemiBold,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Center,
+                Text = "0.00", Style = (Style)FindResource("NumericInputStyle"),
+                Margin = new Thickness(8, 0, 0, 0),
+                ToolTip = "输入角度后按 Enter，或点击其他位置应用",
             };
+            value.KeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Enter) return;
+                CommitJointInput(index);
+                Keyboard.ClearFocus();
+                e.Handled = true;
+            };
+            value.LostKeyboardFocus += (_, _) => CommitJointInput(index);
             Grid.SetColumn(slider, 1);
             Grid.SetColumn(value, 2);
             row.Children.Add(label);
@@ -105,7 +117,7 @@ public partial class MainWindow : Window
                 Margin = new Thickness(0, 0, 0, 8),
             });
             _sliders[i] = slider;
-            _sliderValues[i] = value;
+            _jointInputs[i] = value;
         }
     }
 
@@ -187,9 +199,10 @@ public partial class MainWindow : Window
             _sliders[i].Minimum = _selectedRobot.LowerDeg[i];
             _sliders[i].Maximum = _selectedRobot.UpperDeg[i];
             _sliders[i].Value = _selectedRobot.Joints[i];
-            _sliderValues[i].Text = $"{_selectedRobot.Joints[i]:F1}°";
+            _jointInputs[i].Text = _selectedRobot.Joints[i].ToString("F2", CultureInfo.InvariantCulture);
         }
         _updatingUi = false;
+        UpdateTcpFields();
         UpdateStatus();
     }
 
@@ -197,15 +210,75 @@ public partial class MainWindow : Window
     {
         if (_updatingUi || _selectedRobot is null) return;
         _selectedRobot.SetJoint(index, (float)slider.Value);
-        _sliderValues[index].Text = $"{_selectedRobot.Joints[index]:F1}°";
+        _jointInputs[index].Text = _selectedRobot.Joints[index].ToString("F2", CultureInfo.InvariantCulture);
+        UpdateTcpFields();
         UpdateStatus();
     }
+
+    private void CommitJointInput(int index)
+    {
+        if (_updatingUi || _selectedRobot is null) return;
+        if (!TryReadNumber(_jointInputs[index].Text, out double degrees))
+        {
+            _jointInputs[index].Text = _selectedRobot.Joints[index].ToString("F2", CultureInfo.InvariantCulture);
+            return;
+        }
+
+        _selectedRobot.SetJoint(index, (float)degrees);
+        _updatingUi = true;
+        _sliders[index].Value = _selectedRobot.Joints[index];
+        _jointInputs[index].Text = _selectedRobot.Joints[index].ToString("F2", CultureInfo.InvariantCulture);
+        _updatingUi = false;
+        UpdateTcpFields();
+        UpdateStatus();
+    }
+
+    private void UpdateTcpFields()
+    {
+        if (_selectedRobot is null) return;
+        Matrix4x4 tcp = _selectedRobot.TcpTransform;
+        Vector3 positionMm = (tcp.Translation - _selectedRobot.Origin) * 1000f;
+        var rpy = MathUtil.ToRpyDeg(Quaternion.CreateFromRotationMatrix(tcp));
+        SetTcpFields(new double[]
+        {
+            positionMm.X, positionMm.Y, positionMm.Z,
+            rpy.roll, rpy.pitch, rpy.yaw,
+        });
+    }
+
+    private void SetTcpFields(IReadOnlyList<double> values)
+    {
+        TextBox[] fields = { TcpX, TcpY, TcpZ, TcpRx, TcpRy, TcpRz };
+        for (int i = 0; i < fields.Length; i++)
+            fields[i].Text = values[i].ToString("F2", CultureInfo.InvariantCulture);
+    }
+
+    private void OnApplyTcp(object sender, RoutedEventArgs e)
+    {
+        if (_selectedRobot is null) return;
+        TextBox[] fields = { TcpX, TcpY, TcpZ, TcpRx, TcpRy, TcpRz };
+        var target = new double[6];
+        for (int i = 0; i < fields.Length; i++)
+        {
+            if (TryReadNumber(fields[i].Text, out target[i])) continue;
+            fields[i].Focus();
+            StatusText.Text = "TCP 位姿包含无效数字，请检查输入";
+            return;
+        }
+        _tcpTargets[_selectedRobot] = target;
+        SetTcpFields(target);
+        StatusText.Text = $"已保存 {_selectedRobot.Name} 的 TCP 目标 · 等待逆运动学 DLL 求解";
+    }
+
+    private static bool TryReadNumber(string text, out double value) =>
+        double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out value) ||
+        double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 
     private void UpdateStatus()
     {
         if (_selectedRobot is null) return;
         StatusText.Text = $"当前机器人：{_selectedRobot.Name}    ·    " +
-            string.Join("   ", _selectedRobot.Joints.Select((angle, i) => $"J{i + 1} {angle:F1}°"));
+            string.Join("   ", _selectedRobot.Joints.Select((angle, i) => $"J{i + 1} {angle:F2}°"));
     }
 
     private void OnHome(object sender, RoutedEventArgs e)

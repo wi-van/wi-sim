@@ -17,8 +17,30 @@ public sealed class OcctScene : IDisposable
         _h = Native.rs_create(hwnd, 800, 600);
         if (_h == 0)
             throw new InvalidOperationException("OCCT 原生场景创建失败（检查 RoboSimNative.dll 与 OCCT 运行库）");
+        AddGround();
         AddWorldAxes();
         SetIsoView();
+    }
+
+    private void AddGround()
+    {
+        // A low platform establishes the world Z=0 plane. Thin strips make the
+        // scale and camera movement visible without requiring texture support.
+        var floorPose = MathUtil.Pose(Quaternion.Identity, new Vector3(0, 0, -.035f));
+        Native.rs_add_obstacle(_h, 0, OcctUtil.ToRowMajor16(floorPose),
+            new[] { 4.0, 4.0, .06 }, .52, .58, .63);
+
+        for (int step = -5; step <= 5; step++)
+        {
+            float offset = step * .4f;
+            var lineX = MathUtil.Pose(Quaternion.Identity, new Vector3(0, offset, -.003f));
+            var lineY = MathUtil.Pose(Quaternion.Identity, new Vector3(offset, 0, -.002f));
+            var color = step == 0 ? (.34, .43, .50) : (.65, .70, .74);
+            Native.rs_add_obstacle(_h, 0, OcctUtil.ToRowMajor16(lineX),
+                new[] { 4.0, .008, .008 }, color.Item1, color.Item2, color.Item3);
+            Native.rs_add_obstacle(_h, 0, OcctUtil.ToRowMajor16(lineY),
+                new[] { .008, 4.0, .008 }, color.Item1, color.Item2, color.Item3);
+        }
     }
 
     private void AddWorldAxes()
@@ -86,9 +108,25 @@ public sealed class OcctScene : IDisposable
             count++;
         }
         if (count < 7) throw new InvalidDataException("FANUC 可视化网格不完整");
+
+        // Flange/TCP frame: conventional X red, Y green, Z blue. These shapes
+        // share link 6's transform, so they follow the flange through all joints.
+        var axes = new[]
+        {
+            (Direction: new[] { 1.0, 0.0, 0.0 }, Color: (R: .94, G: .20, B: .22)),
+            (Direction: new[] { 0.0, 1.0, 0.0 }, Color: (R: .14, G: .78, B: .31)),
+            (Direction: new[] { 0.0, 0.0, 1.0 }, Color: (R: .16, G: .35, B: .96)),
+        };
+        foreach (var axis in axes)
+        {
+            int id = Native.rs_add_arrow(_h, axis.Direction, .38, .012,
+                axis.Color.R, axis.Color.G, axis.Color.B);
+            robot.RegisterShape(6, id);
+        }
     }
 
     public void FitAll() => Native.rs_fit_all(_h);
+    public void EnableMouseNavigation() => Native.rs_enable_mouse_navigation(_h);
     public void StartRotation(int x, int y) => Native.rs_camera_start_rotation(_h, x, y);
     public void Rotate(int x, int y) => Native.rs_camera_rotate(_h, x, y);
     public void Pan(int dx, int dy) => Native.rs_camera_pan(_h, dx, dy);

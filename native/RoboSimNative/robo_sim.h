@@ -13,6 +13,9 @@ RS_API unsigned long long rs_create(void* hwnd, int w, int h);
 /// 窗口尺寸变化时调用。
 RS_API void rs_resize(unsigned long long h, int w, int hh);
 
+/// Install native mouse handling on the hosted render window.
+RS_API void rs_enable_mouse_navigation(unsigned long long h);
+
 /// 等轴测视图 / 俯视图 / 适合全部。
 RS_API void rs_view_iso(unsigned long long h);
 RS_API void rs_view_top(unsigned long long h);
@@ -38,6 +41,11 @@ RS_API int rs_add_link(unsigned long long h,
 RS_API int rs_add_obstacle(unsigned long long h, int kind,
                            const double* pose16, const double* size3,
                            double r, double g, double b);
+
+/// Add a colored arrow at the local origin, pointing along direction xyz.
+RS_API int rs_add_arrow(unsigned long long h, const double* direction3,
+                        double length, double shaftRadius,
+                        double r, double g, double b);
 
 /// Load a binary STL mesh and place it with a row-major transform.
 RS_API int rs_add_stl(unsigned long long h, const char* path, const double* pose16,
