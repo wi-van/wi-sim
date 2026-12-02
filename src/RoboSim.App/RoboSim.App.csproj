@@ -15,6 +15,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\native\RoboSimNative\RoboSimNative.vcxproj"
                       ReferenceOutputAssembly="false" Condition="'$(MSBuildRuntimeType)' != 'Core'" />
+    <ProjectReference Include="..\..\native\RobotKinematics\RobotKinematics.vcxproj"
+                      ReferenceOutputAssembly="false" Condition="'$(MSBuildRuntimeType)' != 'Core'" />
     <ProjectReference Include="..\RoboSim.Core\RoboSim.Core.csproj" />
     <ProjectReference Include="..\RoboSim.Occt\RoboSim.Occt.csproj" />
     <Content Include="..\..\data\robot\*.robot" Link="data\robot\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
@@ -31,6 +33,9 @@
     <Copy SourceFiles="..\..\native\out\RoboSimNative.dll" DestinationFolder="$(OutDir)"
           SkipUnchangedFiles="true"
           Condition="Exists('..\..\native\out\RoboSimNative.dll')" />
+    <Copy SourceFiles="..\..\native\out\RobotKinematics.dll" DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true"
+          Condition="Exists('..\..\native\out\RobotKinematics.dll')" />
   </Target>
 
 </Project>

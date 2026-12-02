@@ -19,10 +19,20 @@ enum RkResult
     RK_INTERNAL_ERROR = 100
 };
 
+typedef struct {
+    double a;
+    double alpha;
+    double d;
+    double theta;
+} DhParameter;
+
 RK_API int __cdecl rk_api_version();
 
 // q6: six joint angles. poses7x16: base and J1..J6 absolute poses.
-RK_API int __cdecl rk_forward(const double* q6, double* poses7x16);
+RK_API int __cdecl rk_forward(const double* joint, 
+                              const DhParameter* dh, 
+                              const double* direction, 
+                              double* pose);
 
 // target16: flange target pose. seed6 selects the preferred nearby solution.
 RK_API int __cdecl rk_inverse(const double* target16,

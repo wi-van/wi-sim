@@ -17,7 +17,7 @@
     <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
     <NMakeCleanCommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)..\build_kinematics.ps1" -Configuration $(Configuration) -Clean</NMakeCleanCommandLine>
     <NMakeOutput>$(ProjectDir)..\out\RobotKinematics.dll</NMakeOutput>
-    <NMakeIncludeSearchPath>$(ProjectDir);$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir);$(ProjectDir)..\..\deps\eigen;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
     <NMakePreprocessorDefinitions>ROBOT_KINEMATICS_EXPORTS;WIN32;_WINDOWS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
     <AdditionalOptions>/std:c++17 %(AdditionalOptions)</AdditionalOptions>
   </PropertyGroup>

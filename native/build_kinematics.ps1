@@ -25,7 +25,8 @@ foreach ($line in $envDump) {
 
 $sdkInc = Join-Path $root 'deps\winsdk\c\Include\10.0.29648.0'
 $sdkLib = Join-Path $root 'deps\winsdk-x64\c'
-$env:INCLUDE = "$sdkInc\um;$sdkInc\shared;$sdkInc\ucrt;$env:INCLUDE"
+$eigen = Join-Path $root 'deps\eigen'
+$env:INCLUDE = "$sdkInc\um;$sdkInc\shared;$sdkInc\ucrt;$eigen;$env:INCLUDE"
 $env:LIB = "$sdkLib\um\x64;$sdkLib\ucrt\x64;$env:LIB"
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 $lockPath = Join-Path $out '.native-build.lock'

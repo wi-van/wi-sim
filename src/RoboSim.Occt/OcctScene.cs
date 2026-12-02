@@ -73,6 +73,35 @@ public sealed class OcctScene : IDisposable
         return robot;
     }
 
+    /// <summary>FANUC M-710iC-70 的 DH 参数（表值 mm，这里换算成 m）。</summary>
+    private static readonly RkDh[] FanucDh =
+    {
+        new RkDh { a = 0.000, alpha =   0.0, d = 0.570, theta = 0.0 },
+        new RkDh { a = 0.150, alpha = -90.0, d = 0.000, theta = -90.0 },
+        new RkDh { a = 0.870, alpha =   0.0, d = 0.000, theta = 0.0 },
+        new RkDh { a = 0.170, alpha = -90.0, d = 1.016, theta = 0.0 },
+        new RkDh { a = 0.000, alpha =  90.0, d = 0.000, theta = 0.0 },
+        new RkDh { a = 0.000, alpha = -90.0, d = 0.175, theta = 0.0 },
+    };
+
+    /// <summary>关节轴方向；第 7 个值是 2-3 轴耦合系数。</summary>
+    private static readonly double[] FanucDirection = { 1.0, 1.0, -1.0, -1.0, -1.0, -1.0, -1.0 };
+
+    /// <summary>
+    /// 网格局部坐标系 → DH 帧的固定修正（由旧轴角模型在 home 位姿反推）。
+    /// 网格世界位姿 = DH帧 × 修正。
+    /// </summary>
+    private static readonly Matrix4x4[] FanucLinkCorrections =
+    {
+        Matrix4x4.Identity,
+        new Matrix4x4( 1, 0, 0, 0,   0, 1, 0, 0,   0, 0, 1, 0,        0,       0, -0.005f, 1),
+        new Matrix4x4( 0, 1, 0, 0,   0, 0, 1, 0,   1, 0, 0, 0,   -0.005f,       0,        0, 1),
+        new Matrix4x4( 0, 1, 0, 0,   0, 0, 1, 0,   1, 0, 0, 0,   -0.005f,       0,        0, 1),
+        new Matrix4x4( 0, 0, 1, 0,   0,-1, 0, 0,   1, 0, 0, 0,   -0.005f,       0,  -1.016f, 1),
+        new Matrix4x4( 0, 1, 0, 0,   0, 0, 1, 0,   1, 0, 0, 0,   -0.005f,       0,        0, 1),
+        new Matrix4x4( 0, 0, 1, 0,   0,-1, 0, 0,   1, 0, 0, 0,   -0.005f,       0,  -0.175f, 1),
+    };
+
     private RobotInstance CreateFanuc(string name, Vector3 origin) => new(
         _h, name, true, origin,
         new[]
@@ -85,7 +114,10 @@ public sealed class OcctScene : IDisposable
                 -Vector3.UnitX, -Vector3.UnitY, -Vector3.UnitX },
         new[] { -185f, -90f, -160f, -360f, -125f, -360f },
         new[] { 185f, 135f, 280f, 360f, 125f, 360f },
-        new float[6]);
+        new float[6],
+        FanucDh,
+        FanucDirection,
+        FanucLinkCorrections);
 
     private void AddFanucMeshes(RobotInstance robot, string folder)
     {
