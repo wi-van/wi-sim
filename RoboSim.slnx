@@ -2,16 +2,8 @@
   <Configurations>
     <Platform Name="x64" />
   </Configurations>
+  <Project Path="src/qt/WiSim.vcxproj" Id="7821e68d-f4ac-432a-a1e5-98ccba3ecbda" />
   <Folder Name="/native/">
-    <Project Path="native/RoboSimNative/RoboSimNative.vcxproj" Id="c354a1bb-30c9-4868-a982-832f52ef97a1" />
     <Project Path="native/RobotKinematics/RobotKinematics.vcxproj" Id="b60f4f67-5be1-4b43-b451-5c99249563dc" />
-  </Folder>
-  <Folder Name="/src/">
-    <Project Path="src/RoboSim.App/RoboSim.App.csproj" />
-    <Project Path="src/RoboSim.Core/RoboSim.Core.csproj" />
-    <Project Path="src/RoboSim.Occt/RoboSim.Occt.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/RoboSim.Tests/RoboSim.Tests.csproj" />
   </Folder>
 </Solution>

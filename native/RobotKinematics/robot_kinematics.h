@@ -6,7 +6,7 @@
 #define RK_API extern "C" __declspec(dllimport)
 #endif
 
-// Stable C ABI for the C# adapter. Angles are radians, lengths are metres.
+// Stable C ABI for desktop clients. FK angles are degrees, lengths are metres.
 // Matrices are row-major 4x4 transforms relative to the robot base.
 enum RkResult
 {

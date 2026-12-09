@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "qt-mingw",
+      "displayName": "Wi-Sim · Qt 6.8.3 / MinGW 13 x64",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/qt-release",
+      "environment": {
+        "PATH": "${sourceDir}/deps/qt/Tools/mingw1310_64/bin;$penv{PATH}"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_CXX_COMPILER": "${sourceDir}/deps/qt/Tools/mingw1310_64/bin/g++.exe",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/deps/qt/6.8.3/mingw_64"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "qt-mingw", "configurePreset": "qt-mingw" }
+  ]
+}

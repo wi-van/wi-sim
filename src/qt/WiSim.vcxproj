@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{7821E68D-F4AC-432A-A1E5-98CCBA3ECBDA}</ProjectGuid>
+    <Keyword>MakeFileProj</Keyword>
+    <RootNamespace>WiSim</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>Makefile</ConfigurationType></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <QtRoot Condition="'$(QtRoot)' == ''">$(ProjectDir)..\..\deps\qt\6.8.3\msvc2022_64</QtRoot>
+    <OutDir>$(ProjectDir)..\..\out\qt-vs\$(Configuration)\</OutDir>
+    <BuildQt>powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(ProjectDir)build-vs.ps1" -Configuration $(Configuration) -QtRoot "$(QtRoot)" -VsRoot "$(VSInstallDir)."</BuildQt>
+    <NMakeBuildCommandLine>$(BuildQt)</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>$(BuildQt) -Action Rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>$(BuildQt) -Action Clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(OutDir)WiSim.exe</NMakeOutput>
+    <LocalDebuggerCommand>$(NMakeOutput)</LocalDebuggerCommand>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\native\RobotKinematics;$(QtRoot)\include;$(QtRoot)\include\QtCore;$(QtRoot)\include\QtGui;$(QtRoot)\include\QtWidgets;$(QtRoot)\include\QtOpenGL;$(QtRoot)\include\QtOpenGLWidgets;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <AdditionalOptions>/std:c++17 /utf-8 $(AdditionalOptions)</AdditionalOptions>
+    <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp" /><ClCompile Include="robot.cpp" /><ClCompile Include="viewport.cpp" />
+    <ClInclude Include="robot.h" /><ClInclude Include="viewport.h" />
+    <None Include="build-vs.ps1" /><None Include="..\..\CMakeLists.txt" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

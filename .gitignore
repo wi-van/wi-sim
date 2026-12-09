@@ -5,14 +5,11 @@
 *.VC.db
 *.opendb
 
-# .NET build output
-**/bin/
-**/obj/
-
 # Native build output
+/out/
+/CMakeUserPresets.json
 x64/
 native/out/
-native/obj-occt/
 *.obj
 *.pdb
 *.ilk
