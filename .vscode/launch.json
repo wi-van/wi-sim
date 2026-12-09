@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "WiSim 仿真",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/out/qt-vs/Debug/WiSim.exe",
+      "cwd": "${workspaceFolder}/out/qt-vs/Debug",
+      "preLaunchTask": "WiSim Debug x64"
+    }
+  ]
+}

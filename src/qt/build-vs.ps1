@@ -1,11 +1,17 @@
 param(
     [Parameter(Mandatory)][ValidateSet('Debug','Release')][string]$Configuration,
-    [Parameter(Mandatory)][string]$QtRoot,
-    [Parameter(Mandatory)][string]$VsRoot,
+    [string]$QtRoot = $env:QtRoot,
+    [string]$VsRoot = $env:VSINSTALLDIR,
     [ValidateSet('Build','Rebuild','Clean')][string]$Action = 'Build'
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot\..\..").Path
+if (!$QtRoot) { $QtRoot = Join-Path $root 'deps\qt\6.8.3\msvc2022_64' }
+if (!$VsRoot) {
+    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+    $VsRoot = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.CMake.Project -property installationPath
+    if (!$VsRoot) { throw 'Install the Visual Studio C++ desktop tools with CMake support.' }
+}
 $build = Join-Path $root "out\qt-vs\$Configuration"
 if ($Action -eq 'Clean' -and !(Test-Path "$build\build.ninja")) { exit 0 }
 
